@@ -91,7 +91,7 @@ final class Lock
 
     private function isForceClosed(): bool
     {
-        $fiber = self::$testFiber ??= new \Fiber(function () {
+        $fiber = self::$testFiber ??= new \Fiber(static function () {
             while (true) {
                 \Fiber::suspend();
             }
