@@ -135,21 +135,26 @@ final class PriorityQueue
     private function heapifyDown(int $node): void
     {
         $length = \count($this->data);
+        $start = $node;
+        $entry = $this->data[$node];
         while (($child = ($node << 1) + 1) < $length) {
-            if ($this->data[$child]->priority < $this->data[$node]->priority
-                && ($child + 1 >= $length || $this->data[$child]->priority < $this->data[$child + 1]->priority)
-            ) {
-                // Left child is less than parent and right child.
-                $swap = $child;
-            } elseif ($child + 1 < $length && $this->data[$child + 1]->priority < $this->data[$node]->priority) {
-                // Right child is less than parent and left child.
-                $swap = $child + 1;
-            } else { // Left and right child are greater than parent.
+            $next = $this->data[$child];
+            if ($child + 1 < $length && $this->data[$child + 1]->priority <= $next->priority) {
+                $next = $this->data[++$child];
+            }
+
+            if ($next->priority >= $entry->priority) {
                 break;
             }
 
-            $this->swap($node, $swap);
-            $node = $swap;
+            $this->data[$node] = $next;
+            $this->pointers[$next->key] = $node;
+            $node = $child;
+        }
+
+        if ($node !== $start) {
+            $this->data[$node] = $entry;
+            $this->pointers[$entry->key] = $node;
         }
     }
 

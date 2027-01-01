@@ -6,6 +6,25 @@ use PHPUnit\Framework\TestCase;
 
 class PriorityQueueTest extends TestCase
 {
+    public function testUpdatingPriorityWithEqualChildren(): void
+    {
+        $queue = new PriorityQueue();
+        $queue->insert('root', 0);
+        $queue->insert('left', 1);
+        $queue->insert('right', 1);
+        $queue->insert('tail', 2);
+
+        $queue->insert('root', 3);
+        self::assertSame('right', $queue->peekData());
+
+        $queue->remove('root');
+        $queue->insert('right', 4);
+        self::assertSame('left', $queue->extract());
+        self::assertSame('tail', $queue->extract());
+        self::assertSame('right', $queue->extract());
+        self::assertTrue($queue->isEmpty());
+    }
+
     public function provideTestValues(): iterable
     {
         return [
